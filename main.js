@@ -27,6 +27,7 @@ function normalizeSerialPath(value) {
 
 const protocol = require('./lib/protocol');
 const { localizeName } = require('./lib/i18n');
+const { registerUsedResource } = require('./lib/usedResources');
 
 // Obergrenze für wartende Statusabfragen. Bedienbefehle werden immer angenommen.
 const MAX_QUEUE_LENGTH = 50;
@@ -427,6 +428,7 @@ class Duofernstick extends utils.Adapter {
                 return;
             }
             this.log.info(`Serial port opened: ${path}@${baudRate}`);
+            registerUsedResource(this, 'serialPort', { port: path, baudRate }).catch(() => {});
             await this.setStateSafe('status.state', 'connected', true);
 
             if (this.config.initOnStart !== false) {

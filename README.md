@@ -251,6 +251,10 @@ For diagnostics, the following information is useful:
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+
+- (@GermanBluefox) The used serial port is reported to js-controller 8, which warns when a port is used twice
+
 ### 0.1.32 (2026-10-16)
 
 - (FreeProgrammer1) All object names are now available in all 11 ioBroker languages (new `lib/i18n.js`).
